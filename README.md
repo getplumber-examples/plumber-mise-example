@@ -2,22 +2,34 @@
 
 Test fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, issue codes `ISSUE-1001` to `ISSUE-1008`). Not a real project.
 
-The root `mise.toml` and `mise.lock` are compliant and should produce no finding. The lock data is real: node 24.21.0 from nodejs.org and age 1.3.2 from GitHub with GitHub attestations, and CI installs it with `mise install --locked`.
-
-Each `issue-NNNN/` directory breaks one rule and should produce exactly that code, nothing else:
+The root `mise.toml` and `mise.lock` are compliant and should produce no finding (see [Root lockfile](#root-lockfile)). Each `issue-NNNN/` directory breaks one rule and should produce exactly that code, nothing else. Its own `README.md` gives the mise commands that were run there and the hand edit, if any.
 
 | Directory | Expected finding |
 | :--- | :--- |
-| `issue-1001/` | `mise.toml` declares tools, no `mise.lock` committed |
-| `issue-1002/` | `[settings] lockfile = false` |
-| `issue-1003/` | `age` is requested but has no lock entry |
-| `issue-1004/` | `node` is locked for `macos-arm64` without a checksum |
-| `issue-1005/` | `age` (aqua backend) is locked for `linux-x64` without provenance |
-| `issue-1006/` | `node` is not locked for `macos-arm64`, a required platform |
-| `issue-1007/` | `lockfile_version = 4`, below the required 5 |
-| `issue-1008/` | `.tool-versions` declares `shellcheck`, which mise never locks |
+| [`issue-1001/`](issue-1001/) | `mise.toml` declares tools, no `mise.lock` committed |
+| [`issue-1002/`](issue-1002/) | `[settings] lockfile = false` |
+| [`issue-1003/`](issue-1003/) | `age` is requested but has no lock entry |
+| [`issue-1004/`](issue-1004/) | `node` is locked for `macos-arm64` without a checksum |
+| [`issue-1005/`](issue-1005/) | `age` (aqua backend) is locked for `linux-x64` without provenance |
+| [`issue-1006/`](issue-1006/) | `node` is not locked for `macos-arm64`, a required platform |
+| [`issue-1007/`](issue-1007/) | `lockfile_version = 4`, below the required 5 |
+| [`issue-1008/`](issue-1008/) | `.tool-versions` declares `shellcheck`, which mise never locks |
 
 `.plumber.yaml` turns on every lockfile option (`requireProvenance`, `requiredPlatforms`, `minimumLockfileVersion`) so that 1005 to 1007 can fire. Every directory meets all of them except the rule it is there to break.
+
+## Root lockfile
+
+Made with mise 2026.11.16:
+
+```sh
+mise trust mise.toml
+rm mise.lock
+mise lock --platform linux-x64,macos-arm64
+```
+
+`mise.lock` is the untouched output: format 5, node 24.23.0 (from `node = "24"`) and age 1.3.2 through `aqua:FiloSottile/age`, each with a checksum for both platforms, and `provenance = "github-attestations"` on age. That meets every option in `.plumber.yaml`.
+
+CI (`.github/workflows/ci.yml`) installs these tools on every push with `mise install --locked`, which fails if a download doesn't match the lockfile.
 
 ## Run it
 
@@ -31,4 +43,4 @@ plumber analyze --controls packageManagersMustBeCompliant
 
 Expected: eight findings, one per `issue-*` directory, none at the root.
 
-When a new mise check lands, add one directory per new code and keep the root compliant.
+When a new mise check lands, add one directory per new code, with a `README.md` giving the commands run, and keep the root compliant.

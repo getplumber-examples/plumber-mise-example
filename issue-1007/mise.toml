@@ -1,0 +1,3 @@
+# ISSUE-1007: mise.lock uses format 4; .plumber.yaml requires format 5 or newer.
+[tools]
+node = "24"

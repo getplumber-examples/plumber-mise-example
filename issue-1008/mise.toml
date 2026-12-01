@@ -1,0 +1,3 @@
+# ISSUE-1008: .tool-versions also declares shellcheck, which mise never locks.
+[tools]
+node = "24"

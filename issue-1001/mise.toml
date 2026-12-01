@@ -1,0 +1,3 @@
+# ISSUE-1001: this config declares tools and no mise.lock is committed next to it.
+[tools]
+node = "24"

@@ -1,0 +1,6 @@
+# ISSUE-1002: lockfiles are turned off. mise.lock is otherwise correct.
+[settings]
+lockfile = false
+
+[tools]
+node = "24"

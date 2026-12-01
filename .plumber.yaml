@@ -1,0 +1,14 @@
+extends: plumber:default
+version: "2.0"
+
+# Every lockfile option is on, so each issue-* directory can trigger its code.
+# The root mise.toml and mise.lock satisfy all of them.
+mise:
+  enabled: true
+  lockfile:
+    enabled: true
+    requireChecksums: true
+    requireProvenance: ["aqua:*"]
+    requiredPlatforms: [linux-x64, macos-arm64]
+    minimumLockfileVersion: 5
+  exemptPackages: []

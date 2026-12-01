@@ -12,3 +12,5 @@ mise:
     requiredPlatforms: [linux-x64, macos-arm64]
     minimumLockfileVersion: 5
   exemptPackages: []
+  # exempt-path/ has a config with no lockfile on purpose: exempted, no finding.
+  exemptPaths: ["exempt-path/**"]

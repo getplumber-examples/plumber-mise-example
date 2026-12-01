@@ -1,0 +1,4 @@
+# Exempted: this config has no lockfile (ISSUE-1001 otherwise), but
+# .plumber.yaml lists `exempt-path/**` in exemptPaths, so Plumber skips it.
+[tools]
+node = "24"

@@ -1,6 +1,6 @@
 # plumber-mise-example
 
-Test fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, issue codes `ISSUE-1001` to `ISSUE-1008`). Not a real project.
+Test fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, issue codes `ISSUE-1001` to `ISSUE-1009`). Not a real project.
 
 The root `mise.toml` and `mise.lock` are compliant and should produce no finding (see [Root lockfile](#root-lockfile)). Each `issue-NNNN/` directory breaks one rule and should produce exactly that code, nothing else. Its own `README.md` gives the mise commands that were run there and the hand edit, if any.
 
@@ -14,8 +14,10 @@ The root `mise.toml` and `mise.lock` are compliant and should produce no finding
 | [`issue-1006/`](issue-1006/) | `node` is not locked for `macos-arm64`, a required platform |
 | [`issue-1007/`](issue-1007/) | `lockfile_version = 4`, below the required 5 |
 | [`issue-1008/`](issue-1008/) | `.tool-versions` declares `shellcheck`, which mise never locks |
+| [`issue-1009/`](issue-1009/) | `mise.toml` is not valid TOML |
+| [`exempt-path/`](exempt-path/) | none: a config with no lockfile, skipped through `exemptPaths` |
 
-`.plumber.yaml` turns on every lockfile option (`requireProvenance`, `requiredPlatforms`, `minimumLockfileVersion`) so that 1005 to 1007 can fire. Every directory meets all of them except the rule it is there to break.
+`.plumber.yaml` turns on every lockfile option (`requireProvenance`, `requiredPlatforms`, `minimumLockfileVersion`) so that 1005 to 1007 can fire, and lists `exempt-path/**` in `exemptPaths`. Every directory meets all of the options except the rule it is there to break.
 
 ## Root lockfile
 
@@ -41,6 +43,6 @@ cd plumber-mise-example
 plumber analyze --controls packageManagersMustBeCompliant
 ```
 
-Expected: eight findings, one per `issue-*` directory, none at the root.
+Expected: nine findings, one per `issue-*` directory, none at the root or in `exempt-path/`.
 
 When a new mise check lands, add one directory per new code, with a `README.md` giving the commands run, and keep the root compliant.

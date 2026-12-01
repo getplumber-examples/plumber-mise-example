@@ -6,6 +6,7 @@ Fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, iss
 
 - The root is compliant: Plumber reports nothing for it.
 - One `issue-NNNN/` directory per issue code. Each breaks exactly one rule and produces exactly ISSUE-NNNN.
+- `exempt-path/` holds a config with no lockfile and is listed in `exemptPaths`: it must produce nothing. It's the check that `exemptPaths` works.
 - `.plumber.yaml` options are global, so every directory meets all of them except the rule it is there to break.
 - Every `mise.lock` comes from a real `mise lock` (mise is installed with brew). A defect that `mise lock` can't produce is a hand edit on top of its output, and that directory's `README.md` names the edited line.
 - Every directory has a `README.md`: what's wrong, the exact commands run, the expected finding, the fix. The root `README.md` holds the table of directories and the "Root lockfile" section.

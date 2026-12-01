@@ -2,7 +2,8 @@ extends: plumber:default
 version: "2.0"
 
 # Every lockfile option is on, so each issue-* directory can trigger its code.
-# The root mise.toml and mise.lock satisfy all of them.
+# The root mise.toml and mise.lock satisfy all of them. The versions check
+# (ISSUE-1011) comes from plumber:default, with its forbiddenVersions list.
 mise:
   enabled: true
   lockfile:

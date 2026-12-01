@@ -1,0 +1,4 @@
+# ISSUE-1011: age requests the forbidden version "latest".
+[tools]
+node = "24"
+age = "latest"

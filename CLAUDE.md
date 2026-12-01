@@ -11,7 +11,7 @@ Fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, iss
 - Every `mise.lock` comes from a real `mise lock` (mise is installed with brew). A defect that `mise lock` can't produce is a hand edit on top of its output, and that directory's `README.md` names the edited line.
 - Every directory has a `README.md`: what's wrong, the exact commands run, the expected finding, the fix. The root `README.md` holds the table of directories and the "Root lockfile" section.
 
-## Adding a check (next PRs: versions, then sources, then tasks)
+## Adding a check (next PRs: sources, then tasks)
 
 1. Read the plumber PR: its new issue codes, its Rego messages, and any new `mise:` options in `defaultConfig/.plumber.yaml`.
 2. Turn on the new options in `.plumber.yaml`. If they make the root or an existing directory fail, fix that directory first, so every invariant still holds.

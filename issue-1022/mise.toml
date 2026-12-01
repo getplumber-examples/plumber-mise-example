@@ -1,0 +1,6 @@
+# ISSUE-1022: url_replacements sends HashiCorp downloads to a mirror that authorizedRegistries does not list.
+[settings.url_replacements]
+"https://releases.hashicorp.com/" = "https://hashicorp-mirror.example.com/"
+
+[tools]
+age = "1.3.2"

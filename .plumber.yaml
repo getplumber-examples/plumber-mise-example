@@ -12,6 +12,12 @@ mise:
     requireProvenance: ["aqua:*"]
     requiredPlatforms: [linux-x64, macos-arm64]
     minimumLockfileVersion: 5
+  # Off in plumber:default, so written here. The root's node (core) and age
+  # (aqua) are authorized; github:FiloSottile/* is there for issue-1023.
+  sources:
+    enabled: true
+    authorizedSources: ["core:*", "aqua:*", "github:FiloSottile/*"]
+    authorizedRegistries: []
   exemptPackages: []
   # exempt-path/ has a config with no lockfile on purpose: exempted, no finding.
   exemptPaths: ["exempt-path/**"]

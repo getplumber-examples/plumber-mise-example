@@ -18,6 +18,11 @@ mise:
     enabled: true
     authorizedSources: ["core:*", "aqua:*", "github:FiloSottile/*"]
     authorizedRegistries: []
+  # Off in plumber:default too. The root declares lint ([tasks.lint]) and
+  # test (mise-tasks/test), and every subdirectory inherits them.
+  tasks:
+    enabled: true
+    required: lint AND test
   exemptPackages: []
   # exempt-path/ has a config with no lockfile on purpose: exempted, no finding.
   exemptPaths: ["exempt-path/**"]

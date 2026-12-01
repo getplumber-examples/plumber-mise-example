@@ -5,13 +5,13 @@ Fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, iss
 ## Invariants
 
 - The root is compliant: Plumber reports nothing for it.
-- One `issue-NNNN/` directory per issue code. Each breaks exactly one rule and produces exactly ISSUE-NNNN.
+- One `issue-NNNN/` directory per issue code. Each breaks exactly one rule and produces exactly ISSUE-NNNN. When a code has several cases, the directory holds one subdirectory per case (`issue-1031/skipped-task/`), each producing ISSUE-NNNN once, plus a `README.md` with the table of cases.
 - `exempt-path/` holds a config with no lockfile and is listed in `exemptPaths`: it must produce nothing. It's the check that `exemptPaths` works.
 - `.plumber.yaml` options are global, so every directory meets all of them except the rule it is there to break.
 - Every `mise.lock` comes from a real `mise lock` (mise is installed with brew). A defect that `mise lock` can't produce is a hand edit on top of its output, and that directory's `README.md` names the edited line.
 - Every directory has a `README.md`: what's wrong, the exact commands run, the expected finding, the fix. The root `README.md` holds the table of directories and the "Root lockfile" section.
 
-## Adding a check (next PR: tasks)
+## Adding a check
 
 1. Read the plumber PR: its new issue codes, its Rego messages, and any new `mise:` options in `defaultConfig/.plumber.yaml`.
 2. Turn on the new options in `.plumber.yaml`. If they make the root or an existing directory fail, fix that directory first, so every invariant still holds.
@@ -30,6 +30,8 @@ Fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, iss
 6. Commit, push to `main`, and check that the CI run (`mise install --locked` on the root) is green.
 
 ## mise behavior to know
+
+- A parent directory's tasks are available in every subdirectory, so the root's `lint` and `test` reach every `issue-*` directory. A subdirectory only loses one through its own `[settings] task.skip` (`mise run` skips it) or `task.disable_paths` (mise stops reading that task directory).
 
 - `mise lock` in a subdirectory locks only that directory's config, into its own `mise.lock`.
 - `mise lock` writes a lockfile even when the config sets `lockfile = false`.

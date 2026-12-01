@@ -1,8 +1,8 @@
 # plumber-mise-example
 
-Test fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, issue codes `ISSUE-1001` to `ISSUE-1023`). Not a real project.
+Test fixture for Plumber's mise checks (control `packageManagersMustBeCompliant`, issue codes `ISSUE-1001` to `ISSUE-1031`). Not a real project.
 
-The root `mise.toml` and `mise.lock` are compliant and should produce no finding (see [Root lockfile](#root-lockfile)). Each `issue-NNNN/` directory breaks one rule and should produce exactly that code, nothing else. Its own `README.md` gives the mise commands that were run there and the hand edit, if any.
+The root `mise.toml` and `mise.lock` are compliant and should produce no finding (see [Root lockfile](#root-lockfile)). Each `issue-NNNN/` directory breaks one rule and should produce exactly that code, nothing else. A directory can hold one subdirectory per case (`issue-1031/`), each giving that code once. Its own `README.md` gives the mise commands that were run there and the hand edit, if any.
 
 | Directory | Expected finding |
 | :--- | :--- |
@@ -19,9 +19,11 @@ The root `mise.toml` and `mise.lock` are compliant and should produce no finding
 | [`issue-1021/`](issue-1021/) | gh from `github:cli/cli`, not an authorized source |
 | [`issue-1022/`](issue-1022/) | `url_replacements` sends HashiCorp downloads to a mirror |
 | [`issue-1023/`](issue-1023/) | age on an authorized backend sets `platforms.linux-x64.url` |
+| [`issue-1031/skipped-task/`](issue-1031/skipped-task/) | `task.skip` drops the inherited `lint` |
+| [`issue-1031/disabled-dir/`](issue-1031/disabled-dir/) | `task.disable_paths` hides the root `mise-tasks/` holding `test` |
 | [`exempt-path/`](exempt-path/) | none: a config with no lockfile, skipped through `exemptPaths` |
 
-`.plumber.yaml` turns on every lockfile option (`requireProvenance`, `requiredPlatforms`, `minimumLockfileVersion`) so that 1005 to 1007 can fire, and lists `exempt-path/**` in `exemptPaths`. Every directory meets all of the options except the rule it is there to break. The `versions` check (ISSUE-1011) is not written there: it comes from `plumber:default`, which the file extends, so a Plumber build without that check still loads the config. The `sources` check (ISSUE-1021 to ISSUE-1023) is off in `plumber:default`, so `.plumber.yaml` turns it on: `authorizedSources` is `core:*`, `aqua:*` and `github:FiloSottile/*`, and `authorizedRegistries` is empty.
+`.plumber.yaml` turns on every lockfile option (`requireProvenance`, `requiredPlatforms`, `minimumLockfileVersion`) so that 1005 to 1007 can fire, and lists `exempt-path/**` in `exemptPaths`. Every directory meets all of the options except the rule it is there to break. The `versions` check (ISSUE-1011) is not written there: it comes from `plumber:default`, which the file extends, so a Plumber build without that check still loads the config. The `sources` check (ISSUE-1021 to ISSUE-1023) is off in `plumber:default`, so `.plumber.yaml` turns it on: `authorizedSources` is `core:*`, `aqua:*` and `github:FiloSottile/*`, and `authorizedRegistries` is empty. The `tasks` check (ISSUE-1031) is off in `plumber:default` too, so `.plumber.yaml` requires `lint AND test`; the root declares both (`[tasks.lint]` and the executable `mise-tasks/test`), and every subdirectory inherits them.
 
 ## Root lockfile
 
@@ -47,6 +49,6 @@ cd plumber-mise-example
 plumber analyze --controls packageManagersMustBeCompliant
 ```
 
-Expected: thirteen findings, one per `issue-*` directory, none at the root or in `exempt-path/`.
+Expected: fifteen findings, one per `issue-*` directory or case subdirectory, none at the root or in `exempt-path/`.
 
 When a new mise check lands, add one directory per new code, with a `README.md` giving the commands run, and keep the root compliant.

@@ -5,3 +5,8 @@ lockfile = true
 [tools]
 node = "24"
 age = "1.3.2"
+
+# Required by .plumber.yaml (mise.tasks): lint here, test in mise-tasks/.
+# Every subdirectory inherits both.
+[tasks.lint]
+run = "echo lint"

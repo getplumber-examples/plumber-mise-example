@@ -1,0 +1,3 @@
+# ISSUE-1031: test comes from the root mise-tasks/, which task.disable_paths hides here.
+[settings]
+task.disable_paths = ["../../mise-tasks"]

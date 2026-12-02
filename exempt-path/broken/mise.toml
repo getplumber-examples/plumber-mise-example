@@ -1,0 +1,6 @@
+# Not valid TOML on purpose (the age line has no value). Outside an
+# exempt path, Plumber would stop the run and name this file; under
+# exempt-path/** it is skipped.
+[tools]
+node = "24"
+age =

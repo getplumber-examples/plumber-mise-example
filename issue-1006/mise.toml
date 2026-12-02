@@ -1,3 +1,0 @@
-# ISSUE-1006: mise.lock locks node for linux-x64 only; .plumber.yaml requires macos-arm64 too.
-[tools]
-node = "24"

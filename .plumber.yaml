@@ -2,27 +2,40 @@ extends: plumber:default
 version: "2.0"
 
 # Every lockfile option is on, so each issue-* directory can trigger its code.
-# The root mise.toml and mise.lock satisfy all of them. The versions check
-# (ISSUE-1011) comes from plumber:default, with its forbiddenVersions list.
+# The root mise.toml and mise.lock satisfy all of them. Directories are
+# grouped by the subject of their code: lockfile/, presence/, versions/,
+# sources/, tasks/. The versions check (ISSUE-1011) comes from
+# plumber:default, with its forbiddenVersions list.
 mise:
   enabled: true
+  # The repository has mise configs, so this passes (see presence/issue-1010).
+  required: true
   lockfile:
     enabled: true
     requireChecksums: true
     requireProvenance: ["aqua:*"]
+    # minisign left out for lockfile/issue-1005; age records
+    # github-attestations everywhere else.
+    trustedProvenance: [slsa, github-attestations, cosign]
     requiredPlatforms: [linux-x64, macos-arm64]
     minimumLockfileVersion: 5
   # Off in plumber:default, so written here. The root's node (core) and age
-  # (aqua) are authorized; github:FiloSottile/* is there for issue-1023.
+  # (aqua) are trusted; github:FiloSottile/* is there for
+  # sources/issue-1016. Every lockfile here downloads from github.com or
+  # nodejs.org, except sources/issue-1014. No URL replacement or tool
+  # option is trusted.
   sources:
     enabled: true
-    authorizedSources: ["core:*", "aqua:*", "github:FiloSottile/*"]
-    authorizedRegistries: []
+    trustedTools: ["core:*", "aqua:*", "github:FiloSottile/*"]
+    trustedRegistries: ["https://github.com/*", "https://nodejs.org/*"]
+    trustedReplacement: []
+    trustedOptions: []
   # Off in plumber:default too. The root declares lint ([tasks.lint]) and
   # test (mise-tasks/test), and every subdirectory inherits them.
   tasks:
     enabled: true
-    required: lint AND test
+    required: [lint, test]
   exemptPackages: []
-  # exempt-path/ has a config with no lockfile on purpose: exempted, no finding.
+  # exempt-path/ has a config with no lockfile and one that is not valid TOML,
+  # on purpose: exempted, no finding and no error.
   exemptPaths: ["exempt-path/**"]

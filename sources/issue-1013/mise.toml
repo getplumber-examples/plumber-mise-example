@@ -1,0 +1,3 @@
+# ISSUE-1013: gh comes from github:cli/cli, which authorizedSources does not list.
+[tools]
+"github:cli/cli" = "2.60.0"

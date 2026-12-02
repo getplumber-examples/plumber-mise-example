@@ -1,0 +1,4 @@
+# ISSUE-1019: a mise local config is committed. mise loads it on every
+# clone, CI included; it is meant for one machine only.
+[env]
+PLUMBER_FIXTURE = "local"

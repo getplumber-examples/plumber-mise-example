@@ -1,0 +1,3 @@
+# ISSUE-1006: mise.lock locks age (aqua backend) for linux-x64 without provenance.
+[tools]
+age = "1.3.2"

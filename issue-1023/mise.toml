@@ -1,4 +1,0 @@
-# ISSUE-1023: age comes from an authorized backend (github:FiloSottile/*) but sets its own download URL.
-[tools."github:FiloSottile/age"]
-version = "1.3.2"
-platforms.linux-x64.url = "https://github.com/FiloSottile/age/releases/download/v{{ version }}/age-v{{ version }}-linux-amd64.tar.gz"

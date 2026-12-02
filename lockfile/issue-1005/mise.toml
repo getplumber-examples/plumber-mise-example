@@ -1,0 +1,4 @@
+# ISSUE-1005: mise.lock locks age for linux-x64 with a provenance kind
+# (minisign) that trustedProvenance in .plumber.yaml does not list.
+[tools]
+age = "1.3.2"

@@ -1,5 +1,0 @@
-# ISSUE-1009: this file is not valid TOML (the age line has no value), so
-# Plumber cannot tell what it pins.
-[tools]
-node = "24"
-age =

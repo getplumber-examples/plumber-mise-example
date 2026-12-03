@@ -21,17 +21,46 @@ mise lock --platform linux-x64,macos-arm64
 #    ╰── string values must be quoted, expected literal string
 ```
 
-## Expected finding
+## Plumber output
 
-None. Remove `exempt-path/**` from `exemptPaths` and the run stops before any report:
+Run from the root of a clone of this repository, with Plumber built from getplumber/plumber#681 (`feature/254-mise-remote`, commit 8d1dcbe):
+
+```sh
+# Local: reads the mise files of the clone
+plumber analyze --controls mise-en-place
+# Remote: reads the mise files through the GitHub API
+plumber analyze https://github.com/getplumber-examples/plumber-mise-example --controls mise-en-place
+```
+
+Both runs cover the whole repository; the blocks below keep only the findings under this directory. In the local block, the clone's absolute path is cut from the `at` line.
+
+### Local
+
+```
+(no finding)
+```
+
+### Remote (GitHub)
+
+```
+(no finding)
+```
+
+### Without the exemption
+
+With `exemptPaths: []` in `.plumber.yaml`, the local run stops before any report:
 
 ```
 Error: analysis failed: cannot read the mise files below; fix them or list their paths in mise.exemptPaths:
-  - exempt-path/broken/mise.toml: toml: ...
+  - exempt-path/broken/mise.toml: toml: incomplete number
 ```
 
-With `broken/` fixed or removed, `mise.toml` then gives:
+With `broken/` deleted as well, `mise.toml` gives:
 
 ```
-HIGH  ISSUE-1001  `exempt-path/mise.toml` declares tools but its lockfile `exempt-path/mise.lock` is not committed
+HIGH  ISSUE-1001  mise: tools are declared and the lockfile is not committed
+      `exempt-path/mise.toml` declares tools but its lockfile `exempt-path/mise.lock` is not committed
+      ↳ at exempt-path/mise.toml
 ```
+
+Compared with the GitLab copy: [`GITHUB-GITLAB-DIFF.md`](../GITHUB-GITLAB-DIFF.md#exempt-path).

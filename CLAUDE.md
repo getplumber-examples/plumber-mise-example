@@ -24,12 +24,15 @@ Fixture for Plumber's mise checks (control `mise-en-place`, issue codes in the 1
    ```
    Apply the hand edit if one is needed, and write the directory's `README.md` in the shape of the existing ones.
 4. Add the row to the root `README.md` table and update its finding count.
-5. Build the plumber branch (`make build`), then run it from this repo's root:
+5. Build the plumber branch (`make build`), then run it from this repo's root, once locally and once remotely (after the push of step 6, so the remote run sees the new files):
    ```sh
-   PLUMBER_DISABLE_GITHUB_API=1 <plumber-checkout>/plumber analyze --controls mise-en-place
+   <plumber-checkout>/plumber analyze --controls mise-en-place
+   <plumber-checkout>/plumber analyze https://github.com/getplumber-examples/plumber-mise-example --controls mise-en-place
+   <plumber-checkout>/plumber analyze https://gitlab.com/getplumber/examples/plumber-mise-example --controls mise-en-place
    ```
-   Done when the root has no finding and every `issue-*` directory has exactly its own code, with a path under that directory.
+   Done when the root has no finding and every `issue-*` directory has exactly its own code, with a path under that directory, in every run.
 6. Commit, push to `main`, and check that the CI run (`mise install --locked` on the root) is green.
+7. Refresh the outputs: each `README.md` holds the real local and remote output for its directory (the GitHub copy shows the GitHub remote run, the GitLab copy the GitLab one), and `GITHUB-GITLAB-DIFF.md`, identical in both copies, compares the two hosts directory by directory.
 
 ## mise behavior to know
 

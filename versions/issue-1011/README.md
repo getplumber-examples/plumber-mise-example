@@ -12,11 +12,36 @@ mise lock --platform linux-x64,macos-arm64
 
 No hand edit: `mise.lock` is the untouched output (`specifiers = ["latest"]`, `version = "1.3.2"`).
 
-## Expected finding
+## Plumber output
+
+Run from the root of a clone of this repository, with Plumber built from getplumber/plumber#681 (`feature/254-mise-remote`, commit 8d1dcbe):
+
+```sh
+# Local: reads the mise files of the clone
+plumber analyze --controls mise-en-place
+# Remote: reads the mise files through the GitHub API
+plumber analyze https://github.com/getplumber-examples/plumber-mise-example --controls mise-en-place
+```
+
+Both runs cover the whole repository; the blocks below keep only the findings under this directory. In the local block, the clone's absolute path is cut from the `at` line.
+
+### Local
 
 ```
-HIGH  ISSUE-1011  Tool `age` in `versions/issue-1011/mise.toml` requests the forbidden version `latest`
+HIGH  ISSUE-1011  mise: a tool uses a forbidden version
+      Tool `age` in `versions/issue-1011/mise.toml` requests the forbidden version `latest`
+      ↳ at versions/issue-1011/mise.toml
 ```
+
+### Remote (GitHub)
+
+```
+HIGH  ISSUE-1011  mise: a tool uses a forbidden version
+      Tool `age` in `versions/issue-1011/mise.toml` requests the forbidden version `latest`
+      ↳ at https://github.com/getplumber-examples/plumber-mise-example/blob/main/versions/issue-1011/mise.toml
+```
+
+Compared with the GitLab copy: [`GITHUB-GITLAB-DIFF.md`](../../GITHUB-GITLAB-DIFF.md#versionsissue-1011).
 
 ## Fix
 
